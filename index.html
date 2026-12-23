@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Free interview questions, mock interview scripts, a 30-day roadmap and editable templates for resumes and meeting notes. A practice library by PiriPiri AI.">
+<title>Interview practice library · PiriPiri AI</title>
+<link rel="icon" href="https://piripiriai.com/chili-icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20201e;--red:#ce3019;--paper:#faf9f4;--rule:#d8d6cd;--mint:#c4efda;--gold:#ffe18a;--lilac:#dbd4ff;--peach:#ffc6ac}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #185fc5;outline-offset:5px}
+header,main,footer{width:min(1160px,90%);margin:auto}
+header,nav,.brand,.links,footer,.top,.filters,.line{display:flex;align-items:center}
+header,footer,.top,.line{justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--rule)}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;gap:7px}
+.brand img{width:42px;height:42px;margin-left:-7px}
+nav,.links{gap:28px;font-size:15px;font-weight:600}
+nav a:last-child{border:1px solid;border-radius:24px;padding:8px 17px}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:50px;align-items:center;padding:68px 0 72px}
+.eyebrow,.meta,.tag,.number{font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.35px;text-transform:uppercase}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--red)}
+.eyebrow:before{content:"";width:26px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(56px,6.35vw,88px);line-height:.98;letter-spacing:-.066em;margin:23px 0 22px;font-weight:750}
+h1 em{font:italic 1.08em/.95 Georgia,serif;letter-spacing:-.065em;color:var(--red)}
+.lead{font-size:19px;line-height:1.5;max-width:495px;color:#52514b}
+.links{margin-top:28px;flex-wrap:wrap;gap:16px 25px}
+.primary{color:white;background:var(--ink);padding:14px 22px;border-radius:9px}
+.primary:hover{background:var(--red);text-decoration:none}
+.stack{position:relative;isolation:isolate;margin:0 38px 0 20px}
+.stack:before,.stack:after,.flash{border:2px solid var(--ink);border-radius:18px}
+.stack:before,.stack:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--lilac);transform:rotate(8deg) translate(7px,4px)}
+.stack:after{background:var(--gold);transform:rotate(-6deg) translate(-5px,3px)}
+.flash{position:relative;background:white;box-shadow:4px 5px 0 var(--ink);padding:28px 29px;transform:rotate(-1deg)}
+.line{padding-bottom:17px;border-bottom:1px dashed #b6b4af}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:11px}
+.tag:before{content:"";border-radius:50%;width:9px;height:9px;background:var(--red)}
+.prompt{font:normal clamp(29px,2.7vw,39px)/1.12 Georgia,serif;letter-spacing:-.04em;padding:24px 0 28px;max-width:340px}
+summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;font-size:15px;font-weight:650;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";display:grid;place-items:center;background:var(--mint);border:1px solid;border-radius:50%;width:25px;height:25px;font-size:19px}
+details[open] summary:before{content:"−"}
+details p{padding-top:15px;font-size:15px;max-width:90%}
+.sticker{position:absolute;right:-32px;bottom:-42px;transform:rotate(13deg);width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:var(--peach);border:2px solid;box-shadow:2px 3px 0}
+.sticker img{width:87px;height:87px}
+#library{border-top:1px solid var(--rule);padding:35px 0 56px}
+.top{flex-wrap:wrap;gap:20px;margin-bottom:24px}
+h2{font-size:36px;line-height:1.15;letter-spacing:-.05em}
+.filters{flex-wrap:wrap;gap:7px}
+.filters label{cursor:pointer;font-size:14px;font-weight:550;border:1px solid #c9c7bf;border-radius:30px;padding:8px 16px}
+.filters label:hover{border-color:var(--ink)}
+.filters input,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.filters input:checked+label{color:white;background:var(--ink);border-color:var(--ink)}
+.filters input:focus-visible+label{outline:3px solid #185fc5;outline-offset:3px}
+#library:has(#study:checked) article:not(.study),#library:has(#rehearse:checked) article:not(.rehearse),#library:has(#templates:checked) article:not(.templates){display:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{display:flex;flex-direction:column;background:#fffefa;border:1px solid var(--rule);border-radius:14px;padding:24px;position:relative}
+article:hover{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.meta{color:#63625b;display:flex;align-items:center;gap:12px;letter-spacing:1px;font-size:11px}
+svg{height:46px;width:46px;border-radius:12px;background:var(--mint);padding:10px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+article:nth-child(4n+2) svg{background:var(--gold)}
+article:nth-child(4n+3) svg{background:var(--lilac)}
+article:nth-child(4n+4) svg{background:var(--peach)}
+h3{font-size:23px;letter-spacing:-.035em;line-height:1.2;margin:22px 0 9px}
+article p{color:#53534e;font-size:16px;flex:1}
+article a{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:14px;border-top:1px solid #e6e4dc;font-weight:650;font-size:15px}
+article a:before{content:"";position:absolute;inset:0;border-radius:14px}
+article a:after{content:"↗";font-size:20px;line-height:1;color:var(--red)}
+footer{border-top:1px solid var(--rule);padding:28px 0 40px;flex-wrap:wrap;gap:18px;color:#55544d;font-size:14px}
+footer .links{margin:0;font-size:14px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:12px;grid-template-columns:1.15fr 1fr}.flash{padding:22px}.stack{margin:0 22px 0 15px}.sticker{width:78px;height:78px;right:-20px}.sticker img{width:65px;height:65px}.lead{font-size:17px}.links{gap:16px}.tag,.number{font-size:10px;letter-spacing:.5px}}
+@media(max-width:740px){header{min-height:67px}nav{gap:15px;font-size:14px}nav a:last-child{padding:6px 11px}.brand{font-size:19px;gap:2px}.brand img{width:35px;height:35px}.hero{display:block;padding:42px 0 62px}h1{font-size:clamp(45px,11.8vw,70px);margin:19px 0}.stack{margin:56px auto 10px;width:min(85%,410px)}.links{margin-top:23px;font-size:14px}.primary{padding:13px 15px}.prompt{font-size:30px}.grid{grid-template-columns:1fr;gap:14px}.top{gap:16px}h2{font-size:31px}.filters label{font-size:13px;padding:7px 12px}.filters{gap:5px}article{padding:21px}h3{margin-top:16px}article a{margin-top:17px}footer .links{margin:0}#library{padding-top:28px}}
+@media(max-width:410px){nav a:first-child{display:none}.filters label{padding:6px 9px}.flash{padding:18px}.sticker{width:65px;height:65px;bottom:-31px}.sticker img{width:55px;height:55px}.links{gap:14px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="https://piripiriai.com/chili-icon.png" width="42" height="42" alt="">PiriPiri AI</a>
+<nav aria-label="Main"><a href="#library">Library</a><a href="https://github.com/piripiriai/piripiri-ai/wiki">Wiki</a><a href="https://github.com/piripiriai">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div>
+<div class="eyebrow">Free resources</div>
+<h1 id="title">Your interview<br><em>practice</em> library.</h1>
+<p class="lead">Pick a question, rehearse with a partner or plan a month of practice. All you need is a browser and a little time.</p>
+<div class="links"><a class="primary" href="#library">Browse resources &nbsp;↓</a><a href="https://github.com/piripiriai/mock-interview-kit">Try a mock interview ↗</a></div>
+</div>
+<div class="stack">
+<div class="flash">
+<div class="line"><span class="tag">Warm-up question</span><span class="number">90 sec</span></div>
+<p class="prompt">“Tell me about a time someone changed your mind.”</p>
+<details><summary>Reveal follow-up</summary><p>What did you believe at first? Name the piece of evidence that changed your decision and what you did next.</p></details>
+<span class="sticker"><img src="https://piripiriai.com/chili-icon.png" alt="" width="87" height="87"></span>
+</div>
+</div>
+</section>
+<section id="library" aria-labelledby="resources">
+<div class="top">
+<h2 id="resources">Resource library</h2>
+<div class="filters" role="radiogroup" aria-label="Filter resources">
+<input type="radio" name="filter" id="all" checked><label for="all">All</label>
+<input type="radio" name="filter" id="study"><label for="study">Study</label>
+<input type="radio" name="filter" id="rehearse"><label for="rehearse">Practice</label>
+<input type="radio" name="filter" id="templates"><label for="templates">Templates</label>
+</div>
+</div>
+<div class="grid">
+<article class="study">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18m-13 5 3 2 5-4"/></svg>30 days</div>
+<h3>Interview roadmap</h3>
+<p>Choose a target role, build your stories and rehearse one small task each day. Includes a three-day plan.</p>
+<a href="https://github.com/piripiriai/awesome-interview-preparation/blob/main/roadmap.md">Open the roadmap</a>
+</article>
+<article class="rehearse">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4ZM9 9a3 3 0 1 1 4 2.8l-1 1M12 15h.01"/></svg>20 questions</div>
+<h3>Interview questions</h3>
+<p>Practice frontend, backend, data, product and leadership questions. Compare your answer with a worked example.</p>
+<a href="https://github.com/piripiriai/interview-questions">Pick a question</a>
+</article>
+<article class="rehearse">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19v-2a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v2ZM4.5 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 6 5v1h-5"/></svg>30 minutes</div>
+<h3>Mock interview kit</h3>
+<p>Run a timed interview with a partner. Choose a case, introduce a twist and score the second attempt.</p>
+<a href="https://github.com/piripiriai/mock-interview-kit">Start a mock round</a>
+</article>
+<article class="study">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Reading list</div>
+<h3>What to study</h3>
+<p>Pair algorithm, SQL and accessibility resources with a small exercise for your target role.</p>
+<a href="https://github.com/piripiriai/awesome-interview-preparation">Find a study path</a>
+</article>
+<article class="rehearse">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8v6H8ZM2 15h7v6H2Zm13 0h7v6h-7ZM12 9v3m-7 3v-3h14v3"/></svg>2 cases</div>
+<h3>System design</h3>
+<p>Sketch a seat reservation service and a reporting dashboard. Decide where stale data matters.</p>
+<a href="https://github.com/piripiriai/system-design-interview-guide">Try the cases</a>
+</article>
+<article class="rehearse">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM3 7h4m-4 5h4m-4 5h4m3-9h5m-5 4h5m-5 4h3"/></svg>90 seconds</div>
+<h3>Behavioral answers</h3>
+<p>Turn an experience into a concise STAR answer. Use a fictional library project to see how the details fit together.</p>
+<a href="https://github.com/piripiriai/behavioral-interview-guide">Rehearse a story</a>
+</article>
+<article class="templates">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h4"/></svg>3 templates</div>
+<h3>Resumes &amp; cover letters</h3>
+<p>Choose a project-first or experience-first resume. Draft a short letter that connects your work to a role.</p>
+<a href="https://github.com/piripiriai/resume-templates">Get the templates</a>
+</article>
+<article class="templates">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5Zm3 5 1 1 2-2m2 1h3m-8 6 1 1 2-2m2 1h3"/></svg>4 templates</div>
+<h3>Meeting notes</h3>
+<p>Capture decisions, assign actions and send a follow-up. Use the rehearsal recap to improve your next answer.</p>
+<a href="https://github.com/piripiriai/meeting-notes-templates">Choose a template</a>
+</article>
+<article class="study">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M5 16V9h3v7Zm6 0V3h3v13Zm6 0v-5h3v5Z"/></svg>6 tools</div>
+<h3>Meeting notes comparison</h3>
+<p>Read the same fictional script in each tool and check how it handles a changed deadline and an unassigned task.</p>
+<a href="https://github.com/piripiriai/awesome-ai-meeting-tools">Compare the tools</a>
+</article>
+<article class="templates">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6"/></svg>5 skills</div>
+<h3>Practice scorecard</h3>
+<p>Mark what your partner heard, save a sentence that worked and compare it with your next attempt.</p>
+<a href="https://github.com/piripiriai/mock-interview-kit/blob/main/scorecard.md">Open the scorecard</a>
+</article>
+<article class="templates">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg>5 prompts</div>
+<h3>STAR story bank</h3>
+<p>List the decision, alternative and evidence behind each story. Keep the filled-in copy private.</p>
+<a href="https://github.com/piripiriai/behavioral-interview-guide/blob/main/story-bank.md">Build a story bank</a>
+</article>
+<article class="rehearse">
+<div class="meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7m1-4v6l4 2"/></svg>5 minutes</div>
+<h3>Interview debrief</h3>
+<p>Identify a missing example, rewrite your opening sentence and choose a follow-up question to practice next.</p>
+<a href="https://github.com/piripiriai/meeting-notes-templates/blob/main/practice.md">Review your round</a>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<span>Made by <a href="https://github.com/piripiriai"><strong>PiriPiri AI</strong></a> · Keep completed worksheets private.</span>
+<div class="links"><a href="https://github.com/piripiriai/piripiri-ai/wiki">Help &amp; setup</a><a href="https://github.com/piripiriai/piripiri-ai/releases">Release notes</a><a href="#title">Back to top ↑</a></div>
+</footer>
+</body>
+</html>
